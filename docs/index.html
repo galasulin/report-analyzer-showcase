@@ -7,7 +7,7 @@
 <meta name="description" content="Live demo of an AI desktop tool that turns DIERS, Stabilimeter and Pedogait exam screenshots into a finished Hebrew clinical Word report. All data on this page is fictional.">
 <link rel="canonical" href="https://galasulin.github.io/report-analyzer-showcase/">
 <meta property="og:title" content="AI Report Analyzer · from exam screenshots to a clinical Word report">
-<meta property="og:description" content="Flow, before/after on fictional data, and the architecture of a Claude-powered report tool for a gait & posture lab.">
+<meta property="og:description" content="Flow, before/after on fictional data, and the architecture of an AI-powered report tool for a gait & posture lab.">
 <meta property="og:url" content="https://galasulin.github.io/report-analyzer-showcase/">
 <meta property="og:image" content="https://galasulin.github.io/report-analyzer-showcase/images/app.png">
 <meta property="og:type" content="website">
@@ -83,7 +83,7 @@ h2{font-size:clamp(24px,3vw,34px);margin:0 0 6px;font-weight:800;letter-spacing:
 .arrow{display:grid;place-items:center;color:var(--brand)}
 .arrow svg{width:40px;height:40px}
 html[dir="rtl"] .arrow svg{transform:scaleX(-1)}
-.claude-card{background:linear-gradient(160deg,var(--brand-soft),var(--surface) 70%)}
+.ai-card{background:linear-gradient(160deg,var(--brand-soft),var(--surface) 70%)}
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .checks li{display:flex;gap:9px;font-size:15.5px;align-items:flex-start}
 .checks li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:5px;background:var(--brand);
@@ -236,9 +236,9 @@ footer a{font-weight:700}
 
         <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 20h26M24 11l9 9-9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
-        <div class="step claude-card">
-          <h3><span class="num">2</span>Claude</h3>
-          <span class="model-chip">Claude Opus 5.5 · Claude Code CLI</span>
+        <div class="step ai-card">
+          <h3><span class="num">2</span>AI model</h3>
+          <span class="model-chip">AI model · agent CLI</span>
           <ul class="checks">
             <li><span data-l="he">מזהה את כותרות הדו"ח ומשייך כל צילום לסעיף שמעליו</span><span data-l="en">Finds the report headings and maps every screenshot to its section</span></li>
             <li><span data-l="he">מתמם: שם, ת"ז, תאריך לידה, טלפון ומייל לא יוצאים מהמחשב</span><span data-l="en">De-identifies: name, ID, birth date, phone and e-mail never leave the PC</span></li>
@@ -433,11 +433,11 @@ footer a{font-weight:700}
   <section id="architecture">
     <div class="wrap">
       <h2><span data-l="he">ארכיטקטורה</span><span data-l="en">Architecture</span></h2>
-      <p class="sub"><span data-l="he">הכל רץ על המחשב במרפאה. אין שרת ביניים ואין מסד נתונים; רק טקסט מותמם וצילומי הבדיקה יוצאים ל-Claude.</span><span data-l="en">Everything runs on the clinic PC. No middle server and no database; only de-identified text and the exam screenshots go to Claude.</span></p>
+      <p class="sub"><span data-l="he">הכל רץ על המחשב במרפאה. אין שרת ביניים ואין מסד נתונים; רק טקסט מותמם וצילומי הבדיקה יוצאים למודל ה-AI.</span><span data-l="en">Everything runs on the clinic PC. No middle server and no database; only de-identified text and the exam screenshots go to the AI model.</span></p>
       <div class="arch-card">
         <svg class="arch" viewBox="0 0 1000 520" role="img" aria-labelledby="archTitle archDesc" direction="ltr">
           <title id="archTitle">AI Report Analyzer architecture</title>
-          <desc id="archDesc">A Word report goes into a desktop app on the clinic PC. The engine parses the Word XML, maps images to sections, de-identifies the text and builds prompts from per-section instruction files. The Claude Code CLI sends the de-identified text and exam images to Claude Opus 5.5 through the Anthropic API. Answers are verified by a double read and written back into a copy of the Word file, right-to-left. A usage log keeps no patient data.</desc>
+          <desc id="archDesc">A Word report goes into a desktop app on the clinic PC. The engine parses the Word XML, maps images to sections, de-identifies the text and builds prompts from per-section instruction files. An AI agent CLI sends the de-identified text and exam images to the model provider's API. Answers are verified by a double read and written back into a copy of the Word file, right-to-left. A usage log keeps no patient data.</desc>
           <defs>
             <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--brand)"/></marker>
           </defs>
@@ -479,7 +479,7 @@ footer a{font-weight:700}
           <text class="s" x="609" y="136" text-anchor="middle">edited by the physician</text>
 
           <rect class="box" x="524" y="226" width="170" height="104" rx="10"/>
-          <text class="t" x="609" y="256" text-anchor="middle">Claude Code CLI</text>
+          <text class="t" x="609" y="256" text-anchor="middle">AI agent CLI</text>
           <text class="s" x="609" y="278" text-anchor="middle">headless · stream-json</text>
           <text class="s" x="609" y="296" text-anchor="middle">tools off · parallel</text>
           <text class="s" x="609" y="314" text-anchor="middle">calls</text>
@@ -490,8 +490,8 @@ footer a{font-weight:700}
           <text class="s" x="609" y="466" text-anchor="middle">no patient data</text>
 
           <rect class="box ai" x="762" y="210" width="206" height="136" rx="12"/>
-          <text class="ai-t" x="865" y="246" text-anchor="middle">Anthropic API</text>
-          <text class="ai-t" x="865" y="270" text-anchor="middle">Claude Opus 5.5</text>
+          <text class="ai-t" x="865" y="246" text-anchor="middle">Model API</text>
+          <text class="ai-t" x="865" y="270" text-anchor="middle">AI model</text>
           <text class="ai-s" x="865" y="296" text-anchor="middle">vision + reasoning</text>
           <text class="ai-s" x="865" y="316" text-anchor="middle">model training: off</text>
 
@@ -536,7 +536,7 @@ footer a{font-weight:700}
     <div class="wrap">
       <h2><span data-l="he">טכנולוגיות</span><span data-l="en">Stack</span></h2>
       <div class="chips" style="margin-top:14px">
-        <span class="chip">Python 3.14</span><span class="chip">python-docx · lxml</span><span class="chip">Pillow</span><span class="chip">Desktop UI · drag &amp; drop</span><span class="chip">Claude Code CLI (headless)</span><span class="chip">Claude Opus 5.5</span><span class="chip">Word COM</span><span class="chip">PyInstaller</span><span class="chip">RTL Hebrew in Word XML</span>
+        <span class="chip">Python 3.14</span><span class="chip">python-docx · lxml</span><span class="chip">Pillow</span><span class="chip">Desktop UI · drag &amp; drop</span><span class="chip">AI agent CLI (headless)</span><span class="chip">AI model</span><span class="chip">Word COM</span><span class="chip">PyInstaller</span><span class="chip">RTL Hebrew in Word XML</span>
       </div>
       <p class="sub" style="margin-top:18px"><span data-l="he"><b>התפקיד שלי:</b> אפיון עם הרופא, כל הקוד, ההוראות לכל סעיף, מנגנון האימות והכתיבה ל-Word, הבנייה כקובץ הפעלה וההטמעה במרפאה.</span><span data-l="en"><b>My role:</b> spec with the physician, all the code, the per-section instructions, the verification and Word-writing logic, packaging as an .exe and the rollout in the clinic.</span></p>
     </div>

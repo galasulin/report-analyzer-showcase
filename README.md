@@ -4,12 +4,11 @@
 
 # AI Report Analyzer
 
-**A Windows desktop tool that turns posture and gait exam screenshots into a finished Hebrew clinical Word report with Claude.**
+**A Windows desktop tool that turns posture and gait exam screenshots into a finished Hebrew clinical Word report with an AI model.**
 
 🇬🇧 [English](README.md) · 🇮🇱 [עברית](README.he.md)
 
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
-![Claude](https://img.shields.io/badge/Claude-Opus%205.5-D97757)
 ![Word](https://img.shields.io/badge/Microsoft%20Word-.docx%20%7C%20.dotx-2B579A?logo=microsoftword&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-11-0078D6?logo=windows&logoColor=white)
 ![Status](https://img.shields.io/badge/status-pilot%20in%20clinic-2EC4B6)
@@ -29,7 +28,7 @@
 |---|---|
 | **Type** | Windows desktop tool (tkinter) for a biomechanics / gait-analysis lab |
 | **Status** | Pilot in clinic |
-| **Stack** | Python 3.14 · python-docx / lxml · Pillow · tkinter + tkinterdnd2 · Claude Code CLI |
+| **Stack** | Python 3.14 · python-docx / lxml · Pillow · tkinter + tkinterdnd2 · AI agent CLI |
 | **My role** | Product design and development |
 | **Live demo** | [Flow, before/after and architecture](https://galasulin.github.io/report-analyzer-showcase/?lang=en) (fictional data) |
 | **Languages** | Hebrew UI and report output; demo page in Hebrew and English |
@@ -70,7 +69,7 @@ The physician fills the Word report as usual and pastes the screenshots from DIE
 | **Drag and drop** | Drop a file, several files or a whole folder anywhere on the window |
 | **Any Word format** | `.docx`, `.dotx`, `.doc`, `.docm`, `.dotm`, `.rtf`; non-`.docx` files are converted to a working copy automatically |
 | **Section selection** | Choose what to analyse, add a personal emphasis per section, "select all + discussion" |
-| **Model choice** | Claude Opus 5.5 / Fable 5.1 / Sonnet 5.5 / Opus 5, plus thinking effort (high, max, medium) |
+| **Model choice** | 4 selectable models (a recommended default, the strongest, a fast one, an older one), plus thinking effort (high, max, medium) |
 | **Unified tables** | Stabilimeter (right / left × eyes open / closed) and balance tests, colour-coded green / red |
 | **Auto fill and correction** | Table values are filled and corrected from the screenshot, verified by double reading |
 | **Rephrase** | Shorter / more detailed / simpler, without changing findings |
@@ -92,7 +91,7 @@ The physician fills the Word report as usual and pastes the screenshots from DIE
 
 ![Architecture](docs/showcase/architecture.png)
 
-`app.py` is the tkinter window: file list with drag and drop, section grid, model and effort pickers, and a background worker thread that streams log lines to the UI. `engine.py` does the work. A `Report` object opens the document with python-docx, finds section ranges with the regex patterns in `sections.json`, collects identity values from the first table and scrubs them from every prompt. Tables run first (statics, Stabilimeter, balance) and are saved so later sections see them; image sections then run in parallel through a thread pool, each call going to the Claude Code CLI in headless `stream-json` mode with images attached as base64. Results are written back from the end of the document to the start so positions stay valid, the discussion runs last over the finished text, and the output is saved as a new `- מנותח.docx` copy.
+`app.py` is the tkinter window: file list with drag and drop, section grid, model and effort pickers, and a background worker thread that streams log lines to the UI. `engine.py` does the work. A `Report` object opens the document with python-docx, finds section ranges with the regex patterns in `sections.json`, collects identity values from the first table and scrubs them from every prompt. Tables run first (statics, Stabilimeter, balance) and are saved so later sections see them; image sections then run in parallel through a thread pool, each call going to the AI agent CLI in headless `stream-json` mode with images attached as base64. Results are written back from the end of the document to the start so positions stay valid, the discussion runs last over the finished text, and the output is saved as a new `- מנותח.docx` copy.
 
 ### Flow
 
@@ -102,7 +101,7 @@ flowchart LR
     B --> C["De-identify<br/>name, ID, phone, e-mail"]
     C --> D["Tables<br/>double read of the screenshot"]
     C --> E["Analysis per section<br/>and per image, in parallel"]
-    D --> F["Claude<br/>fixed instruction per section"]
+    D --> F["AI model<br/>fixed instruction per section"]
     E --> F
     F --> G["Write into Word<br/>report font and layout"]
     G --> H["Discussion<br/>insights, conclusions, recommendations"]
@@ -120,8 +119,8 @@ flowchart LR
 | Instructions | 17 plain-text files in `src/הוראות/` (one per section and table, a general rules file and the discussion) |
 | Static-measurements table | 14 parameters (Kyphosis, Scoliosis, Lordosis, Coronal / Sagittal Imbalance, Pelvic Rotation / Torsion / Obliquity, Vertebral Rotation and more); 2 are check-only physician judgements; 3 rows added if missing |
 | Number verification | 2 independent parallel reads per table, a 3rd read only on disagreement; values normalised before comparison |
-| Model call | `claude -p --input-format stream-json --output-format stream-json --safe-mode --strict-mcp-config --tools "" --no-session-persistence --model … --effort …` with a fixed system prompt |
-| Models | 4 selectable (Opus 5.5 default, Fable 5.1, Sonnet 5.5, Opus 5); effort `high` (default), `xhigh`, `medium` |
+| Model call | `<agent-cli> -p --input-format stream-json --output-format stream-json --safe-mode --strict-mcp-config --tools "" --no-session-persistence --model … --effort …` with a fixed system prompt |
+| Models | 4 selectable (a recommended default, the strongest, a fast one, an older one); effort `high` (default), `xhigh`, `medium` |
 | Concurrency and limits | `max_parallel` 3 workers, `timeout_sec` 420 per call, up to 2 style examples per section (`config.json`) |
 | Images | PNG / JPEG sent as base64; downscaled to a 1568 px long edge when larger or in another format |
 | Input formats | `.docx` direct; `.dotx` converted by rewriting the package content type; `.doc` / `.docm` / `.dotm` / `.rtf` converted through Word COM in PowerShell |
@@ -132,7 +131,7 @@ flowchart LR
 
 ## Engineering decisions
 
-- **Claude Code CLI in headless mode instead of a raw API key** → the tool runs on the clinic PC under an existing personal subscription, with `--safe-mode`, no tools and no session persistence. Trade-off: the CLI must be installed and signed in; the app checks auth status and opens a login window when needed.
+- **AI agent CLI in headless mode instead of a raw API key** → the tool runs on the clinic PC under an existing personal subscription, with `--safe-mode`, no tools and no session persistence. Trade-off: the CLI must be installed and signed in; the app checks auth status and opens a login window when needed.
 - **Edit the Word XML directly** → python-docx and lxml write into the physician's own document, so font, size, layout and RTL survive. Trade-off: bidi has to be handled by hand, with invisible RLM marks for values like `L2 11 mm`.
 - **Double independent reads with a tiebreaker** → a number is written only when two reads agree, which removes most transcription errors on side, value and direction. Trade-off: two to three model calls per table instead of one.
 - **Fixed, editable instruction per section** → every report follows the same structure and norms, and the physician changes wording in a text file. Trade-off: a new report section needs both a regex in `sections.json` and an instruction file.
@@ -145,7 +144,7 @@ flowchart LR
 report-analyzer-showcase/
 ├── src/
 │   ├── app.py              # tkinter window + drag and drop, styling, background run
-│   ├── engine.py           # the engine: Word reading, de-identification, Claude, writing, tables
+│   ├── engine.py           # the engine: Word reading, de-identification, AI model, writing, tables
 │   ├── tools.py            # learn style examples from finished reports, make a clean copy for testing
 │   ├── sections.json       # heading detection in the report
 │   ├── config.example.json # model, effort, parallelism
@@ -162,9 +161,9 @@ report-analyzer-showcase/
 ## Privacy & scope
 
 - **De-identification before sending.** Identifying details are removed from the text; the screenshots themselves contain no patient details.
-- **No intermediate server.** The tool runs on the clinic PC and uses Claude Code with a personal subscription. There is no database and no cloud upload of the files themselves.
+- **No intermediate server.** The tool runs on the clinic PC and uses an AI agent CLI with a personal subscription. There is no database and no cloud upload of the files themselves.
 - **The original never changes.** Every run creates a `- מנותח.docx` copy.
-- **Model training is off.** The "Help improve Claude" setting is turned off on the account.
+- **Model training is off.** The provider's "help improve the model" setting is turned off on the account.
 - **Local files stay local.** `config.json`, the usage log and the error log are excluded from the repository.
 - **Fictional data only.** All names, data and images in this repository were created for demonstration.
 
