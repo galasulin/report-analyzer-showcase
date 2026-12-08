@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Report Analyzer · Gal Asulin</title>
-<meta name="description" content="Live demo of an AI desktop tool that turns DIERS, Stabilimeter and Pedogait exam screenshots into a finished Hebrew clinical Word report. All data on this page is fictional.">
+<meta name="description" content="Live demo of an AI desktop tool that turns posture-scan, balance-platform and gait-walkway exam screenshots into a finished Hebrew clinical Word report. All data on this page is fictional.">
 <link rel="canonical" href="https://galasulin.github.io/report-analyzer-showcase/">
 <meta property="og:title" content="AI Report Analyzer · from exam screenshots to a clinical Word report">
 <meta property="og:description" content="Flow, before/after on fictional data, and the architecture of an AI-powered report tool for a gait & posture lab.">
@@ -194,8 +194,8 @@ footer a{font-weight:700}
       <span data-l="he">מצילומי הבדיקה לדו"ח קליני מלא ב-Word, בלחיצה אחת</span>
       <span data-l="en">From exam screenshots to a finished clinical Word report, in one click</span>
     </h1>
-    <p class="lead" data-l="he">כלי שבניתי למעבדת יציבה והליכה. הרופא מדביק בדו"ח את צילומי DIERS, ‏Stabilimeter ו-Pedogait כרגיל. התוכנה ממלאת את טבלאות המדדים מהצילומים, כותבת ניתוח קליני מתחת לכל צילום ומסכמת הכל בדיון, ישירות בתוך קובץ ה-Word, בעברית ובעיצוב של הדו"ח.</p>
-    <p class="lead" data-l="en">A Windows tool I built for a posture and gait lab. The physician pastes the DIERS, Stabilimeter and Pedogait screenshots into the report as usual. The tool fills the measurement tables from those screenshots, writes a clinical analysis under every image and closes with a discussion, directly inside the Word file, in Hebrew, in the report's own layout.</p>
+    <p class="lead" data-l="he">כלי שבניתי למעבדת יציבה והליכה. הרופא מדביק בדו"ח את צילומי סריקת היציבה, משטח שיווי המשקל ומסילת ההליכה כרגיל. התוכנה ממלאת את טבלאות המדדים מהצילומים, כותבת ניתוח קליני מתחת לכל צילום ומסכמת הכל בדיון, ישירות בתוך קובץ ה-Word, בעברית ובעיצוב של הדו"ח.</p>
+    <p class="lead" data-l="en">A Windows tool I built for a posture and gait lab. The physician pastes the posture-scan, balance-platform and gait-walkway screenshots into the report as usual. The tool fills the measurement tables from those screenshots, writes a clinical analysis under every image and closes with a discussion, directly inside the Word file, in Hebrew, in the report's own layout.</p>
     <div class="notice" role="note">⚠ <span data-l="he">כל הערכים, השמות והצילומים בעמוד הזה בדיוניים ונוצרו להדגמה.</span><span data-l="en">Every name, value and screenshot on this page is fictional demo data.</span></div>
 
     <div class="stats">
@@ -217,10 +217,10 @@ footer a{font-weight:700}
           <p data-l="he">הצילומים מהמכשירים מודבקים בדו"ח מתחת לכותרת של כל סעיף, כמו תמיד.</p>
           <p data-l="en">Screenshots from the lab devices are pasted under each section heading, as always.</p>
           <div class="shots">
-            <figure class="shot" style="margin:0"><img src="images/demo_diers_coronal.png" alt="Fictional DIERS spine scan: parameter table, back surface map and projection curves" loading="lazy"><figcaption><b>DIERS</b> · <span data-l="he">יציבה, עמוד שדרה ואגן</span><span data-l="en">posture, spine and pelvis</span></figcaption></figure>
-            <figure class="shot" style="margin:0"><img src="images/demo_pedoscan.png" alt="Fictional Stabilimeter test: weight distribution and centre-of-pressure sway, eyes open and closed" loading="lazy"><figcaption><b>Stabilimeter</b> · <span data-l="he">עמידה ויציבות, עיניים פקוחות / עצומות</span><span data-l="en">stance and balance, eyes open / closed</span></figcaption></figure>
+            <figure class="shot" style="margin:0"><img src="images/demo_posture_coronal.png" alt="Fictional posture-system spine scan: parameter table, back surface map and projection curves" loading="lazy"><figcaption><b>Posture scan</b> · <span data-l="he">יציבה, עמוד שדרה ואגן</span><span data-l="en">posture, spine and pelvis</span></figcaption></figure>
+            <figure class="shot" style="margin:0"><img src="images/demo_balance.png" alt="Fictional balance-platform test: weight distribution and centre-of-pressure sway, eyes open and closed" loading="lazy"><figcaption><b>Balance platform</b> · <span data-l="he">עמידה ויציבות, עיניים פקוחות / עצומות</span><span data-l="en">stance and balance, eyes open / closed</span></figcaption></figure>
             <figure class="shot" style="margin:0">
-              <svg viewBox="0 0 520 170" role="img" aria-label="Illustrative Pedogait vertical-force curves for the left and right foot" style="display:block;width:100%;background:#fff">
+              <svg viewBox="0 0 520 170" role="img" aria-label="Illustrative gait-walkway vertical-force curves for the left and right foot" style="display:block;width:100%;background:#fff">
                 <rect x="0" y="0" width="520" height="170" fill="#fff"/>
                 <g stroke="#e5e7eb"><line x1="40" y1="140" x2="500" y2="140"/><line x1="40" y1="100" x2="500" y2="100"/><line x1="40" y1="60" x2="500" y2="60"/><line x1="40" y1="20" x2="500" y2="20"/></g>
                 <path d="M40 140 C70 40 95 38 120 52 C140 64 150 64 170 52 C195 36 215 40 245 140" fill="none" stroke="#2563eb" stroke-width="3"/>
@@ -229,7 +229,7 @@ footer a{font-weight:700}
                 <text x="360" y="162" font-size="12" fill="#dc2626" font-family="Arial" text-anchor="middle">Right foot · vertical force</text>
                 <text x="44" y="14" font-size="11" fill="#6b7280" font-family="Arial">% body weight</text>
               </svg>
-              <figcaption><b>Pedogait</b> · <span data-l="he">הליכה, לחצים וכוחות (איור להמחשה)</span><span data-l="en">gait, pressure and forces (illustration)</span></figcaption>
+              <figcaption><b>Gait walkway</b> · <span data-l="he">הליכה, לחצים וכוחות (איור להמחשה)</span><span data-l="en">gait, pressure and forces (illustration)</span></figcaption>
             </figure>
           </div>
         </div>
@@ -255,9 +255,9 @@ footer a{font-weight:700}
           <p data-l="he">הטקסט נכתב לתוך אותו קובץ, מימין לשמאל, בגופן ובגודל של הדו"ח. המקור לא משתנה: נוצר עותק "‎- מנותח".</p>
           <p data-l="en">Text is written into the same file, right-to-left, in the report's own font and size. The original is untouched: a "- analyzed" copy is created.</p>
           <div class="shots">
-            <figure class="shot" style="margin:0"><img src="images/report_table.png" alt="Measurement table filled from the DIERS screenshot (fictional values)" loading="lazy"><figcaption><span data-l="he">טבלת המדדים, מולאה מהצילום</span><span data-l="en">Measurement table, filled from the screenshot</span></figcaption></figure>
+            <figure class="shot" style="margin:0"><img src="images/report_table.png" alt="Measurement table filled from the posture-scan screenshot (fictional values)" loading="lazy"><figcaption><span data-l="he">טבלת המדדים, מולאה מהצילום</span><span data-l="en">Measurement table, filled from the screenshot</span></figcaption></figure>
             <figure class="shot" style="margin:0"><img src="images/report_coronal.png" alt="Clinical analysis bullets written under the Coronal view screenshot (fictional)" loading="lazy"><figcaption><span data-l="he">ניתוח קליני מתחת לצילום</span><span data-l="en">Clinical analysis under the screenshot</span></figcaption></figure>
-            <figure class="shot" style="margin:0"><img src="images/report_stab_table.png" alt="Unified Stabilimeter table, eyes open in green and eyes closed in red (fictional)" loading="lazy"><figcaption><span data-l="he">טבלה מאוחדת: ירוק = פקוחות, אדום = עצומות</span><span data-l="en">Unified table: green = eyes open, red = eyes closed</span></figcaption></figure>
+            <figure class="shot" style="margin:0"><img src="images/report_stab_table.png" alt="Unified balance-platform table, eyes open in green and eyes closed in red (fictional)" loading="lazy"><figcaption><span data-l="he">טבלה מאוחדת: ירוק = פקוחות, אדום = עצומות</span><span data-l="en">Unified table: green = eyes open, red = eyes closed</span></figcaption></figure>
           </div>
         </div>
       </div>
@@ -272,9 +272,9 @@ footer a{font-weight:700}
 
       <div class="ba-bar">
         <div class="tabs" role="tablist" aria-label="Report part">
-          <button class="tab" role="tab" aria-selected="true" data-tab="table"><span data-l="he">טבלת מדדים (DIERS)</span><span data-l="en">Measurement table (DIERS)</span></button>
+          <button class="tab" role="tab" aria-selected="true" data-tab="table"><span data-l="he">טבלת מדדים (סריקת יציבה)</span><span data-l="en">Measurement table (posture scan)</span></button>
           <button class="tab" role="tab" aria-selected="false" data-tab="coronal"><span data-l="he">ניתוח מתחת לצילום</span><span data-l="en">Analysis under an image</span></button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="stab">Stabilimeter</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="stab"><span data-l="he">משטח שיווי משקל</span><span data-l="en">Balance platform</span></button>
           <button class="tab" role="tab" aria-selected="false" data-tab="disc"><span data-l="he">דיון</span><span data-l="en">Discussion</span></button>
         </div>
         <div class="switch" role="group" aria-label="Before or after">
@@ -307,14 +307,14 @@ footer a{font-weight:700}
               <tr class="added-row reveal"><td>-</td><td>T7‏ 6 מ"מ ימינה, L2‏ 4 מ"מ שמאלה</td><td>-</td></tr>
             </table>
             <p class="sec-title">Coronal view</p>
-            <img src="images/demo_diers_coronal.png" alt="Fictional DIERS screenshot that the values were read from" loading="lazy">
+            <img src="images/demo_posture_coronal.png" alt="Fictional posture-scan screenshot that the values were read from" loading="lazy">
           </article>
 
           <!-- CORONAL -->
           <article class="paper" data-panel="coronal" lang="he" hidden>
             <h4>מדדים סטטים בעמידה :</h4>
             <p class="sec-title">Coronal view</p>
-            <img src="images/demo_diers_coronal.png" alt="Fictional DIERS Coronal view screenshot" loading="lazy">
+            <img src="images/demo_posture_coronal.png" alt="Fictional posture-scan Coronal view screenshot" loading="lazy">
             <div class="only-before empty-note">כאן הרופא היה מעתיק את המספרים וכותב את הניתוח ביד</div>
             <div class="only-after">
               <ul>
@@ -328,11 +328,11 @@ footer a{font-weight:700}
             </div>
           </article>
 
-          <!-- STABILIMETER -->
+          <!-- BALANCE PLATFORM -->
           <article class="paper" data-panel="stab" lang="he" hidden>
-            <p class="sec-title">בדיקת Stabilimeter עיניים פתוחות ועצומות :</p>
+            <p class="sec-title">בדיקת משטח שיווי משקל עיניים פתוחות ועצומות :</p>
             <p>1. בדיקת עמידה וחלוקת עומסים ב-Sagittal &amp; Coronal View<br>עיניים פקוחות (ירוק) / עיניים עצומות (אדום)</p>
-            <img src="images/demo_pedoscan.png" alt="Fictional Stabilimeter screenshot" loading="lazy">
+            <img src="images/demo_balance.png" alt="Fictional balance-platform screenshot" loading="lazy">
             <div class="only-before empty-note">כאן הרופא היה מסכם ביד שישה גרפים ושני מצבים</div>
             <div class="only-after">
               <p class="sec-title reveal">ממצאים:</p>
@@ -344,8 +344,8 @@ footer a{font-weight:700}
               </ul>
               <p class="sec-title reveal">מסקנה:</p>
               <p class="reveal">עמידה עם נשענות ימנית ועומס קדמי ושליטה פוסטורלית מופחתת התלויה בראייה. יעד טיפולי: העברת עומס אחורה ושמאלה, חיזוק אגני ואימון שיווי משקל בעיניים עצומות.</p>
-              <p class="reveal" style="font-size:13.5px"><b>טבלה מאוחדת - Stabilimeter:</b> ירוק = עיניים פקוחות, אדום = עיניים עצומות; ערכים חריגים מודגשים.</p>
-              <table class="stab reveal" aria-label="טבלה מאוחדת Stabilimeter">
+              <p class="reveal" style="font-size:13.5px"><b>טבלה מאוחדת - משטח שיווי משקל:</b> ירוק = עיניים פקוחות, אדום = עיניים עצומות; ערכים חריגים מודגשים.</p>
+              <table class="stab reveal" aria-label="טבלה מאוחדת משטח שיווי משקל">
                 <tr><td rowspan="2">מדד</td><td rowspan="2">נורמה</td><td colspan="3" class="head-open">עיניים פקוחות</td><td colspan="3" class="head-closed">עיניים עצומות</td></tr>
                 <tr><td class="head-open">שמאל</td><td class="head-open">כולל / ליבה</td><td class="head-open">ימין</td><td class="head-closed">שמאל</td><td class="head-closed">כולל / ליבה</td><td class="head-closed">ימין</td></tr>
                 <tr><td>נשיאת משקל (%)</td><td>50 / 50</td><td class="o">46</td><td>-</td><td class="o">54</td><td class="c"><b>44</b></td><td>-</td><td class="c"><b>56</b></td></tr>
@@ -368,8 +368,8 @@ footer a{font-weight:700}
                 <p class="sec-title reveal">ממצאים מרכזיים:</p>
                 <ul>
                   <li class="reveal"><b>בדיקה פיזיקלית:</b> הגבלה קלה בכיפוף ירך ימין 110°‏, קיצור דו-צדדי של Hamstrings עם SLR‏ 60°‏ ורגישות קלה מעל SIJ ימין; כוח ותחושה שמורים.</li>
-                  <li class="reveal"><b>יציבה (DIERS):</b> הסטה קדמית של הגו (Sagittal Imbalance) 41 מ"מ, משמעותית; הסטת אגן 9 מ"מ שמאלה, בינונית; הרמה אגנית 5 מ"מ משמאל ועקמת 8°‏, קלות.</li>
-                  <li class="reveal"><b>עמידה ויציבות (Stabilometer):</b> נשיאת משקל ימין 54% ועומס קדמי 44%, שניהם עולים בעיניים עצומות; תנודה סגיטלית בשמאל ותנודת ליבה צידית חורגות מהנורמה, בינונית.</li>
+                  <li class="reveal"><b>יציבה:</b> הסטה קדמית של הגו (Sagittal Imbalance) 41 מ"מ, משמעותית; הסטת אגן 9 מ"מ שמאלה, בינונית; הרמה אגנית 5 מ"מ משמאל ועקמת 8°‏, קלות.</li>
+                  <li class="reveal"><b>עמידה ויציבות (משטח שיווי משקל):</b> נשיאת משקל ימין 54% ועומס קדמי 44%, שניהם עולים בעיניים עצומות; תנודה סגיטלית בשמאל ותנודת ליבה צידית חורגות מהנורמה, בינונית.</li>
                   <li class="reveal"><b>הליכה:</b> לא הוצג ניתוח הליכה בדו"ח, ולכן לא ניתן להעריך כיצד הממצאים הסטטיים מתבטאים בתפקוד הדינמי.</li>
                 </ul>
                 <p class="sec-title reveal">תובנות:</p>
@@ -399,8 +399,8 @@ footer a{font-weight:700}
         <aside class="side">
           <div class="card" data-note="table">
             <h5><span data-l="he">מה קרה כאן</span><span data-l="en">What happened here</span></h5>
-            <p data-l="he">התבנית מגיעה עם יחידות ומקומות ריקים. התוכנה קראה את טבלת הפרמטרים בצילום DIERS פעמיים (פעם בתמונה המלאה ופעם בחיתוך מוגדל), השוותה, וכתבה רק ערכים ששתי הקריאות הסכימו עליהם. שורה שחסרה בתבנית נוספה.</p>
-            <p data-l="en">The template ships with units and blanks. The tool read the DIERS parameter table twice (full image and a zoomed crop), compared the reads and wrote only values both agreed on. A row missing from the template was added.</p>
+            <p data-l="he">התבנית מגיעה עם יחידות ומקומות ריקים. התוכנה קראה את טבלת הפרמטרים בצילום סריקת היציבה פעמיים (פעם בתמונה המלאה ופעם בחיתוך מוגדל), השוותה, וכתבה רק ערכים ששתי הקריאות הסכימו עליהם. שורה שחסרה בתבנית נוספה.</p>
+            <p data-l="en">The template ships with units and blanks. The tool read the posture-scan parameter table twice (full image and a zoomed crop), compared the reads and wrote only values both agreed on. A row missing from the template was added.</p>
             <dl class="kv"><dt><span data-l="he">ערכים</span><span data-l="en">Values</span></dt><dd>12</dd><dt><span data-l="he">קריאות</span><span data-l="en">Reads</span></dt><dd>2 + <span data-l="he">הכרעה</span><span data-l="en">tie-break</span></dd><dt><span data-l="he">שורה שנוספה</span><span data-l="en">Row added</span></dt><dd>Vertebral Rotation / Apical / Trunk</dd></dl>
           </div>
           <div class="card" data-note="coronal" hidden>

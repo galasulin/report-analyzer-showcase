@@ -38,16 +38,16 @@
 <table>
   <tr>
     <td width="33%"><a href="docs/images/app.png"><img src="docs/images/app.png" width="100%"></a><br><sub><b>The tool</b> · reports, sections, model and effort, run</sub></td>
-    <td width="33%"><a href="docs/images/report_table.png"><img src="docs/images/report_table.png" width="100%"></a><br><sub><b>Measurements table</b> · filled from the DIERS screenshot</sub></td>
+    <td width="33%"><a href="docs/images/report_table.png"><img src="docs/images/report_table.png" width="100%"></a><br><sub><b>Measurements table</b> · filled from the posture-scan screenshot</sub></td>
     <td width="33%"><a href="docs/images/report_coronal.png"><img src="docs/images/report_coronal.png" width="100%"></a><br><sub><b>Clinical analysis</b> · written under the Coronal image</sub></td>
   </tr>
   <tr>
-    <td width="33%"><a href="docs/images/report_stab_table.png"><img src="docs/images/report_stab_table.png" width="100%"></a><br><sub><b>Unified Stabilimeter table</b> · eyes open / closed, colour-coded</sub></td>
+    <td width="33%"><a href="docs/images/report_stab_table.png"><img src="docs/images/report_stab_table.png" width="100%"></a><br><sub><b>Unified balance-platform table</b> · eyes open / closed, colour-coded</sub></td>
     <td width="33%"><a href="docs/images/report_discussion.png"><img src="docs/images/report_discussion.png" width="100%"></a><br><sub><b>Discussion</b> · findings, insights, conclusions, rehab goals</sub></td>
-    <td width="33%"><a href="docs/images/demo_diers_coronal.png"><img src="docs/images/demo_diers_coronal.png" width="100%"></a><br><sub><b>Input</b> · fictional DIERS coronal screenshot</sub></td>
+    <td width="33%"><a href="docs/images/demo_posture_coronal.png"><img src="docs/images/demo_posture_coronal.png" width="100%"></a><br><sub><b>Input</b> · fictional posture-scan coronal screenshot</sub></td>
   </tr>
   <tr>
-    <td width="33%"><a href="docs/images/demo_pedoscan.png"><img src="docs/images/demo_pedoscan.png" width="100%"></a><br><sub><b>Input</b> · fictional Pedoscan balance screenshot</sub></td>
+    <td width="33%"><a href="docs/images/demo_balance.png"><img src="docs/images/demo_balance.png" width="100%"></a><br><sub><b>Input</b> · fictional balance-platform screenshot</sub></td>
     <td></td><td></td>
   </tr>
 </table>
@@ -60,7 +60,7 @@ A fictional report before and after analysis is in [`demo/`](demo/) (`.docx`, pl
 
 **After.** Drag the report into the window and click "Run analysis". A few minutes later Word opens a complete report: tables filled in, a consistent analysis for every section and a closing discussion. The physician reviews and approves.
 
-The physician fills the Word report as usual and pastes the screenshots from DIERS (spine scans), Stabilimeter / Pedoscan (balance) and Pedogait (gait). Everything is written straight into the same Word file, right-to-left, in the report's own font.
+The physician fills the Word report as usual and pastes the screenshots from a posture analysis system (spine scans), a balance platform (balance) and a gait analysis walkway (gait). Everything is written straight into the same Word file, right-to-left, in the report's own font.
 
 ## Key capabilities
 
@@ -70,7 +70,7 @@ The physician fills the Word report as usual and pastes the screenshots from DIE
 | **Any Word format** | `.docx`, `.dotx`, `.doc`, `.docm`, `.dotm`, `.rtf`; non-`.docx` files are converted to a working copy automatically |
 | **Section selection** | Choose what to analyse, add a personal emphasis per section, "select all + discussion" |
 | **Model choice** | 4 selectable models (a recommended default, the strongest, a fast one, an older one), plus thinking effort (high, max, medium) |
-| **Unified tables** | Stabilimeter (right / left × eyes open / closed) and balance tests, colour-coded green / red |
+| **Unified tables** | Balance platform (right / left × eyes open / closed) and balance tests, colour-coded green / red |
 | **Auto fill and correction** | Table values are filled and corrected from the screenshot, verified by double reading |
 | **Rephrase** | Shorter / more detailed / simpler, without changing findings |
 | **Approve text** | Locks text the physician approved, so a re-run never overwrites it |
@@ -80,9 +80,9 @@ The physician fills the Word report as usual and pastes the screenshots from DIE
 
 **How a report is processed**
 
-1. **Structure detection.** The tool finds the report headings (Coronal / Sagittal / Angle view, Stabilimeter, Semi Tandem, One Leg, Romberg, COP, force distribution, pelvis in gait, discussion) and maps each screenshot to the heading above it.
+1. **Structure detection.** The tool finds the report headings (Coronal / Sagittal / Angle view, balance platform, Semi Tandem, One Leg, Romberg, COP, force distribution, pelvis in gait, discussion) and maps each screenshot to the heading above it.
 2. **De-identification.** Name, ID number, date of birth, phone and e-mail are removed before anything is sent. The file name is never sent.
-3. **Tables.** The static-measurements table is filled from the DIERS screenshots. Each screenshot is read **twice, independently** (including a zoomed crop of the parameter table), and only a value both reads agree on is written; on disagreement a third read decides.
+3. **Tables.** The static-measurements table is filled from the posture-scan screenshots. Each screenshot is read **twice, independently** (including a zoomed crop of the parameter table), and only a value both reads agree on is written; on disagreement a third read decides.
 4. **Analysis.** Each section is analysed under a **fixed instruction** the physician defined (what to read, which norms, what the clinical meaning is), not a free chat. Several images under one heading get a separate analysis each.
 5. **Writing.** Text is written into Word in right-to-left Hebrew, in the report's font and size, with tidy bullets. Values such as `L2 11 mm to the right` keep the correct order thanks to invisible direction marks.
 6. **Discussion.** The run ends with an integrative discussion: summary, key findings, insights, conclusions and rehabilitation goals.
@@ -91,7 +91,7 @@ The physician fills the Word report as usual and pastes the screenshots from DIE
 
 ![Architecture](docs/showcase/architecture.png)
 
-`app.py` is the tkinter window: file list with drag and drop, section grid, model and effort pickers, and a background worker thread that streams log lines to the UI. `engine.py` does the work. A `Report` object opens the document with python-docx, finds section ranges with the regex patterns in `sections.json`, collects identity values from the first table and scrubs them from every prompt. Tables run first (statics, Stabilimeter, balance) and are saved so later sections see them; image sections then run in parallel through a thread pool, each call going to the AI agent CLI in headless `stream-json` mode with images attached as base64. Results are written back from the end of the document to the start so positions stay valid, the discussion runs last over the finished text, and the output is saved as a new `- מנותח.docx` copy.
+`app.py` is the tkinter window: file list with drag and drop, section grid, model and effort pickers, and a background worker thread that streams log lines to the UI. `engine.py` does the work. A `Report` object opens the document with python-docx, finds section ranges with the regex patterns in `sections.json`, collects identity values from the first table and scrubs them from every prompt. Tables run first (statics, balance platform, balance) and are saved so later sections see them; image sections then run in parallel through a thread pool, each call going to the AI agent CLI in headless `stream-json` mode with images attached as base64. Results are written back from the end of the document to the start so positions stay valid, the discussion runs last over the finished text, and the output is saved as a new `- מנותח.docx` copy.
 
 ### Flow
 
@@ -115,7 +115,7 @@ flowchart LR
 | Language and runtime | Python 3.14 on Windows 11 |
 | Source | 3 modules in `src/` (`app.py` 558 lines, `engine.py` 1,320, `tools.py` 74) plus 3 demo-asset scripts in `tools/` (224 lines) |
 | Libraries | tkinter + tkinterdnd2 (UI, drag and drop), python-docx / lxml (direct Word XML, RTL), Pillow (resizing, zoomed crops), PyInstaller (single executable), Word COM (conversions and checks) |
-| Report sections | 12 detected by regex in `sections.json` + discussion; 3 table builders (static measurements, unified Stabilimeter, balance tests) |
+| Report sections | 12 detected by regex in `sections.json` + discussion; 3 table builders (static measurements, unified balance-platform, balance tests) |
 | Instructions | 17 plain-text files in `src/הוראות/` (one per section and table, a general rules file and the discussion) |
 | Static-measurements table | 14 parameters (Kyphosis, Scoliosis, Lordosis, Coronal / Sagittal Imbalance, Pelvic Rotation / Torsion / Obliquity, Vertebral Rotation and more); 2 are check-only physician judgements; 3 rows added if missing |
 | Number verification | 2 independent parallel reads per table, a 3rd read only on disagreement; values normalised before comparison |

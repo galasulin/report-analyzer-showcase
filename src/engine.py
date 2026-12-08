@@ -31,7 +31,7 @@ STATICS_LABELS = ("Kyphosis", "Scoliosis", "Lordosis", "Coronal Imbalance", "Sag
 STATICS_CHECK_ONLY = ("Stiffness", "instability")    # שיפוט קליני של הרופא - הכלי רק בודק, לא דורס
 STATICS_EXTRA = ("Vertebral Rotation", "Apical Deviation", "Trunk Length")  # שורה שהכלי מוסיף לטבלה אם חסרה
 TABLE_PREFIX = "AITBL_"
-STAB_TABLE = {"key": "stab_table", "title": "טבלת Stabilimeter מאוחדת"}
+STAB_TABLE = {"key": "stab_table", "title": "טבלת משטח שיווי משקל מאוחדת"}
 STATICS = {"key": "statics", "title": "טבלת מדדים סטטיים - מילוי ובדיקה"}
 
 
@@ -270,7 +270,7 @@ class Report:
         return mtype, base64.b64encode(data).decode("ascii")
 
     def image_crop(self, rid, box=(0.0, 0.0, 0.45, 0.42), width=1500):
-        """חיתוך מוגדל של אזור בצילום (ברירת מחדל: הפינה העליונה-שמאלית, שם טבלת הפרמטרים של DIERS)."""
+        """חיתוך מוגדל של אזור בצילום (ברירת מחדל: הפינה העליונה-שמאלית, שם טבלת הפרמטרים של סריקת היציבה)."""
         try:
             from PIL import Image
             part = self.doc.part.related_parts[rid]
@@ -481,11 +481,11 @@ class Report:
         return out
 
     def statics_images(self):
-        """צילומי ה-DIERS הסטטיים: Coronal view קודם, ואחריו Sagittal ו-Angle (למדדים שאינם במבט הקורונלי)."""
+        """צילומי סריקת היציבה הסטטיים: Coronal view קודם, ואחריו Sagittal ו-Angle (למדדים שאינם במבט הקורונלי)."""
         return [rid for k in ("coronal", "sagittal", "angle") for _, rid in self.section_images(k)]
 
     def ensure_extra_rows(self):
-        """מוסיף לטבלת המדדים שורת כותרות + שורת ערכים למדדים שמופיעים ב-DIERS וחסרים בטבלה."""
+        """מוסיף לטבלת המדדים שורת כותרות + שורת ערכים למדדים שמופיעים בסריקת היציבה וחסרים בטבלה."""
         t = self.statics_table()
         if t is None or any("Vertebral Rotation" in c.text for r in t.rows for c in r.cells):
             return False
@@ -785,7 +785,7 @@ def _norm_val(v):
 
 
 def _read_statics(report, prompt, rids, model):
-    """שולח את צילומי ה-DIERS + חיתוך מוגדל של טבלת הפרמטרים של כל צילום, ומחזיר את ה-JSON."""
+    """שולח את צילומי סריקת היציבה + חיתוך מוגדל של טבלת הפרמטרים של כל צילום, ומחזיר את ה-JSON."""
     images = []
     for r in rids:
         images.append(report.image_payload(r))
@@ -796,7 +796,7 @@ def _read_statics(report, prompt, rids, model):
 
 
 def run_statics(report, note="", model=None, log=print, dry_run=False, fix=None):
-    """ממלא את טבלת המדדים הסטטיים מצילומי ה-DIERS ובודק ערכים קיימים.
+    """ממלא את טבלת המדדים הסטטיים מצילומי סריקת היציבה ובודק ערכים קיימים.
     הצילום נקרא פעמיים באופן בלתי תלוי; פועלים רק על ערך ששתי הקריאות הסכימו עליו.
     fix=True: ערך קיים שלא תואם לצילום מוחלף בערך מהצילום (ונרשם מתחת לטבלה מה שונה)."""
     fix = CONFIG.get("fix_values", True) if fix is None else fix
@@ -960,7 +960,7 @@ BALANCE_COLS = [("Semi Tandem", BLUE, [("st_L", "שמאל"), ("st_R", "ימין"
 
 TABLES = {
     "stab_table": {"sections": ("stab_load", "stab_sway"), "instr": "stab_table",
-                   "caption": "**טבלה מאוחדת - Stabilimeter:** ירוק = עיניים פקוחות, אדום = עיניים עצומות; ערכים חריגים מודגשים."},
+                   "caption": "**טבלה מאוחדת - משטח שיווי משקל:** ירוק = עיניים פקוחות, אדום = עיניים עצומות; ערכים חריגים מודגשים."},
     "balance_table": {"sections": ("semitandem", "oneleg", "romberg"), "instr": "balance_table",
                       "caption": "**טבלה מאוחדת - מבחני יציבות:** השוואת ימין ושמאל; ב-Romberg ירוק = עיניים פקוחות, "
                                  "אדום = עיניים עצומות; הצד/המצב הירוד מודגש."},
@@ -1015,7 +1015,7 @@ def _place_table(report, key, tbl, anchor, data):
 
 
 def build_stab_table(report, data, anchor):
-    """Stabilimeter: מדד | נורמה | פקוחות (שמאל/כולל/ימין) | עצומות (שמאל/כולל/ימין)."""
+    """משטח שיווי משקל: מדד | נורמה | פקוחות (שמאל/כולל/ימין) | עצומות (שמאל/כולל/ימין)."""
     tbl = _new_grid(report.doc, 2 + len(STAB_ROWS), [2300, 900, 850, 850, 850, 850, 850, 850])
     hdr, sub = tbl.rows[0].cells, tbl.rows[1].cells
     _cell_write(hdr[0], "מדד", bold=True, fill=GREY[1])

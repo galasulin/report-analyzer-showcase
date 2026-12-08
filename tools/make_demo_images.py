@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""יוצר צילומי DIERS / Pedoscan סינתטיים (נתונים בדיוניים לגמרי) לצורך הדגמה."""
+"""יוצר צילומי סריקת יציבה / משטח שיווי משקל סינתטיים (נתונים בדיוניים לגמרי) לצורך הדגמה."""
 import os
 import sys
 
@@ -14,7 +14,7 @@ os.makedirs(OUT, exist_ok=True)
 plt.rcParams["font.family"] = "Segoe UI"
 
 
-def diers_coronal(path):
+def posture_coronal(path):
     fig = plt.figure(figsize=(14, 7.5), dpi=110)
     fig.patch.set_facecolor("white")
     ax = fig.add_axes([0.01, 0.52, 0.34, 0.46])
@@ -61,8 +61,8 @@ def diers_coronal(path):
     plt.close(fig)
 
 
-def pedoscan(path):
-    """Pedoscan סטטי בדיוני: עיניים פקוחות (ירוק) מול עצומות (אדום), עם ערכים מספריים."""
+def balance_platform(path):
+    """משטח שיווי משקל סטטי בדיוני: עיניים פקוחות (ירוק) מול עצומות (אדום), עם ערכים מספריים."""
     fig = plt.figure(figsize=(13, 6.4), dpi=110)
     rng = np.random.default_rng(7)
     data = {"open": {"L": (2.4, 11.8), "T": (7.6, 6.1), "R": (1.9, 7.4), "w": (46, 54), "ap": (44, 56), "col": "#0A7D2C"},
@@ -91,11 +91,11 @@ def pedoscan(path):
             ax.set_yticks([])
             ax.set_title(f"{name}   a/p {ap} mm   lat {ml} mm", fontsize=9)
             ax.set_aspect("equal")
-    fig.text(0.5, 0.005, "PEDOSCAN STATIC  |  demo data  |  normative ellipse = green", ha="center", fontsize=8, color="gray")
+    fig.text(0.5, 0.005, "BALANCE PLATFORM · STATIC  |  demo data  |  normative ellipse = green", ha="center", fontsize=8, color="gray")
     fig.savefig(path)
     plt.close(fig)
 
 
-diers_coronal(os.path.join(OUT, "demo_diers_coronal.png"))
-pedoscan(os.path.join(OUT, "demo_pedoscan.png"))
+posture_coronal(os.path.join(OUT, "demo_posture_coronal.png"))
+balance_platform(os.path.join(OUT, "demo_balance.png"))
 print("ok")

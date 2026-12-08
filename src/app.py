@@ -128,7 +128,7 @@ class App(Base):
         titles = tk.Frame(header, bg=NAVY)
         titles.pack(side="right", padx=18)
         tk.Label(titles, text=APP_NAME, bg=NAVY, fg="white", font=(F, 18, "bold")).pack(anchor="e", pady=(12, 0))
-        tk.Label(titles, text="הרופא  ·  מרפאה לדוגמה  ·  ניתוח DIERS · Stabilimeter · הליכה",
+        tk.Label(titles, text="הרופא  ·  מרפאה לדוגמה  ·  ניתוח יציבה · שיווי משקל · הליכה",
                  bg=NAVY, fg="#A9BCD0", font=(F, 9)).pack(anchor="e")
         acc = tk.Frame(header, bg=NAVY)
         acc.pack(side="left", padx=16)
@@ -244,7 +244,7 @@ class App(Base):
         tk.Frame(win, bg=TEAL, height=6).pack(fill="x")
         tk.Label(win, text=APP_NAME, bg=CARD, fg=NAVY, font=(F, 16, "bold")).pack(padx=40, pady=(18, 0))
         tk.Label(win, text=f"גרסה {VERSION}", bg=CARD, fg=MUTED, font=(F, 10)).pack()
-        tk.Label(win, text="ניתוח קליני אוטומטי של DIERS, Stabilimeter ובדיקות הליכה\n"
+        tk.Label(win, text="ניתוח קליני אוטומטי של סריקות יציבה, משטח שיווי משקל ובדיקות הליכה\n"
                            "ישירות לתוך הדו\"ח ב-Word, בעזרת Claude.",
                  bg=CARD, fg=TEXT, font=(F, 10), justify="center").pack(pady=12)
         tk.Label(win, text=f"פותח ועוצב על ידי {AUTHOR}", bg=CARD, fg=NAVY, font=(F, 11, "bold")).pack()
